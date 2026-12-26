@@ -33,17 +33,6 @@ The ATLAS models include BTBT, SRH recombination, mobility and Fermi-Dirac stati
 - Subthreshold swing: approximately 34–48 mV/dec.
 - Drain-current sensitivity at VGS = 0.12 V: up to approximately 1.696×10^4 for Gelatin.
 
-These are values reported by the project study and should be presented as simulation results,
-not experimental measurements.
-
-## Important notes
-
-- The full project report PDF is intentionally **not included**.
-- The presentation is included as requested.
-- Figures are provided as reference page images; they are not raw simulation datasets.
-- The project is simulation-based; no fabricated device or experimental validation is claimed.
-- Check file names, material definitions, units, and region coordinates in the extracted ATLAS
-  deck against the final model before treating it as a reproducible simulation input.
 
 ## Tools
 
