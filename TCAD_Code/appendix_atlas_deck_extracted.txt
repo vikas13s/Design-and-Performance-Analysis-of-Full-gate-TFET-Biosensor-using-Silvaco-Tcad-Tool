@@ -1,0 +1,230 @@
+Design and Performance Analysis of Full-Gate TFET Biosensor using Silvaco TCAD Tool 
+Page 43 
+Department of Electronics and Communication, GAT 
+ 
+ 
+ 
+A2. SYSTEM CODE 
+The Silvaco ATLAS input deck used for the Full-Gate TFET biosensor is reproduced below 
+(cavity permittivity set to k = 12 in this listing; the other cases are obtained by changing the value 
+of “per”). 
+go atlas 
+mesh space.mult=1.0 
+x.mesh loc=0.000 spac=0.005 
+x.mesh loc=0.002 spac=0.001 
+x.mesh loc=0.004 spac=0.0008 
+x.mesh loc=0.006 spac=0.0005 
+x.mesh loc=0.00938 spac=0.0005 
+x.mesh loc=0.01 spac=0.0005 
+x.mesh loc=0.013 spac=0.0005 
+x.mesh loc=0.015 spac=0.005 
+x.mesh loc=0.016 spac=0.001 
+x.mesh loc=0.020 spac=0.005 
+x.mesh loc=0.02062 spac=0.0005 
+x.mesh loc=0.026 spac=0.0005 
+x.mesh loc=0.028 spac=0.0008 
+x.mesh loc=0.030 spac=0.001 
+ 
+y.mesh loc=-0.004 spac=0.001 
+y.mesh loc=-0.002 spac=0.001 
+y.mesh loc=0.000 spac=0.001 
+y.mesh loc=0.002 spac=0.0008 
+y.mesh loc=0.004 spac=0.001 
+y.mesh loc=0.010 spac=0.0008 
+y.mesh loc=0.014 spac=0.001 
+y.mesh loc=0.020 spac=0.0002 
+y.mesh loc=0.025 spac=0.0002 
+y.mesh loc=0.030 spac=0.0002 
+y.mesh loc=0.037 spac=0.0002 
+y.mesh loc=0.040 spac=0.0002 
+y.mesh loc=0.050 spac=0.001 
+y.mesh loc=0.055 spac=0.001 
+y.mesh loc=0.058 spac=0.0008 
+y.mesh loc=0.06 spac=0.001 
+y.mesh loc=0.065 spac=0.001 
+y.mesh loc=0.073 spac=0.0008 
+y.mesh loc=0.080 spac=0.001 
+ 
+ 
+set per=12 
+ 
+#Defining regions of the device 
+ 
+region num=1 y.min=-0.004 y.max=0.08 
+x.min=0.00 x.max=0.030 
+material=air 
+region num=2 y.min=0.06 y.max=0.08 
+x.min=0.001 x.max=0.029 
+material=silicon 
+ 
+ 
+region num=3 y.min=0.04 y.max=0.06 
+x.min=0.01 x.max=0.020 
+material=silicon 
+region num=4 y.min=0.02 y.max=0.04 
+x.min=0.01 x.max=0.020 
+material=silicon 
+ 
+ 
+region num=5 y.min=-0.002 y.max=0.02 
+x.min=0.01 x.max=0.020 
+material=gasb 
+
+Design and Performance Analysis of Full-Gate TFET Biosensor using Silvaco TCAD Tool 
+Page 44 
+Department of Electronics and Communication, GAT 
+ 
+ 
+ 
+ 
+ 
+ 
+region num=6 y.min=0.030 y.max=0.040 x.min=0.006 x.max=0.00938 
+ 
+material=hfo2 
+region num=61 y.min=-0.002 y.max=0.060 x.min=0.00938 x.max=0.01 
+ 
+ material=sio2 
+#region num=7 y.min=0.02 y.max=0.03 
+x.min=0.01 x.max=0.020 
+material=gasb 
+ 
+ 
+region num=8 y.min=-0.002 
+y.max=0.060 
+x.min=0.02 x.max=0.02062 
+material=sio2 
+region num=81 y.min=0.030 y.max=0.040 
+x.min=0.02062 x.max=0.024 
+material=hfo2 
+ 
+region num=9 y.min=0.01 y.max=0.030 x.min=0.006 x.max=0.00938 user.material=my_oxide 
+region num=10 y.min=0.01 y.max=0.030 x.min=0.02062 x.max=0.024 user.material=my_oxide 
+region num=11 y.min=-0.002 y.max=0.01 x.min=0.006 x.max=0.00938 material=hfo2 
+region num=12 y.min=-0.002 y.max=0.01 x.min=0.02062 x.max=0.024 material=hfo2 
+ 
+#electrode name=drain y.min=0.058 y.max=0.06 x.min=0.024 x.max=0.03 
+electrode name=drain y.min=0.06 y.max=0.08 x.min=0 x.max=0.001 
+electrode name=drain y.min=0.06 y.max=0.08 x.min=0.029 x.max=0.030 
+electrode name=drain y.min=0.0440 y.max=0.06 x.min=0.007  
+x.max=0.00938 
+electrode name=drain y.min=0.0440 y.max=0.06 x.min=0.02062 
+ x.max=0.023 
+electrode name=drain y.min=0.078 y.max=0.080 x.min=0 
+x.max=0.03 
+ 
+ 
+#electrode name=drain2 y.min=0.058 y.max=0.06 x.min=0.00 
+x.max=0.006 
+electrode name=gate 
+y.min=0.02 
+y.max=0.04 x.min=0.024 x.max=0.026 
+electrode name=gate2 y.min=0.02 
+y.max=0.04 x.min=0.004 x.max=0.006 
+electrode name=source y.min=-0.004 y.max=0.00 x.min=0.004 
+x.max=0.026 
+electrode name=source y.min=-0.004 y.max=0.016 x.min=0.004 
+x.max=0.006 
+electrode name=source y.min=-0.004 y.max=0.016 x.min=0.024 x.max=0.026 
+ 
+ 
+doping uniform n.type conc=1e15 reg=2 
+doping uniform n.type conc=1e15 reg=3 
+doping uniform n.type conc=1e15 reg=4 
+doping uniform n.type conc=1e15 reg=5 
+#doping uniform p.type conc=1e15 reg=7 
+ 
+material material=Silicon me.tunnel=0.22 mh.tunnel=0.12 region=3 
+material material=my_oxide user.group=insulator user.default=oxide permittivity=$"per" 
+#material material=Silicon me.tunnel=0.20 mh.tunnel=0.24 region=4 
+#material material=gasb me.tunnel=0.0410 mh.tunnel=0.4 region=5 
+ 
+ 
+#material material=al2o3 user.group=insulator user.default=oxide permittivity=9.3 
+ 
+ 
+#interf qf=-1e11 
+ 
+contact name=gate workfunction=4.4 
+contact name=gate2 workfunction=4.4 common=gate 
+contact name=source workfunction=5.93 
+contact name=drain workfunction=3.9 
+#contact name=drain2 common=drain 
+ 
+qtx.mesh 
+loc=0.009 
+spac=0.0001 
+qtx.mesh 
+loc=0.012 
+spac=0.0001 
+qtx.mesh 
+loc=0.021 
+spac=0.0001 
+#qtx.mesh 
+loc=0.025 
+spac=0.0001 
+#qtx.mesh 
+loc=0.030 
+spac=0.001 
+
+Design and Performance Analysis of Full-Gate TFET Biosensor using Silvaco TCAD Tool 
+Page 45 
+Department of Electronics and Communication, GAT 
+ 
+ 
+ 
+ 
+qty.mesh 
+loc=0.01 
+spac=0.0001 
+qty.mesh 
+loc=0.03 
+spac=0.0002 
+qty.mesh 
+loc=0.055 
+spac=0.0002 
+qty.mesh 
+loc=0.060 
+spac=0.001 
+#qty.mesh 
+loc=0.080 
+spac=0.001 
+ 
+save outf=vtfet.str 
+tonyplot vtfet.str 
+ 
+models conmob bgn srh cvt fermi ni.fermi qtunn.dir=ydir bbt.nonlocal 
+output val.band con.band qfn qfp e.field j.electron j.hole j.conduction j.total ex.field 
+ey.field flowline e.mobility h.mobility qss e.temp h.temp j.disp 
+method newton trap 
+ 
+ 
+ 
+solve init 
+ 
+solve vdrain=0 vstep=0.1 name=drain vfinal=0.5 
+log outf=vtfet_7_normal_-1e11.log 
+solve vgate=0 vstep=0.1 name=gate vfinal=1.2 
+ 
+ 
+ 
+ 
+ 
+tonyplot vtfet_7_normal_-1e11.log 
+ 
+save outf=vtfet_7_normal_-1e11.str 
+tonyplot vtfet_7_normal_-1e11.str 
+extract name="vt1" x.val from curve ((v."gate"),log10(abs(i."drain"))) where y.val=-7 
+extract name="subvt" 1.0/slope(maxslope(curve(v."gate",log10(abs(i."drain"))))) 
+extract name="Ioff_n" y.val from curve(v."gate",i."drain") where x.val=0 
+extract name="Ion_n" y.val from curve(v."gate",i."drain") where x.val=1.2 
+extract name="Ion_I_off" $Ion_n/$Ioff_n 
+extract name="gm1_7_normal" deriv(v."gate",i."drain") outf="gm1_7_normal.dat" 
+extract name="gm2_7_normal" deriv(v."gate",i."drain",2) outfile="gm2_7_normal.dat" 
+extract name="gm3_7_normal" deriv(v."gate",i."drain",3) outf="gm3_7_normal.dat" 
+#extract name="gm_7_normal" curve (v."gate",dydx 
+(v."gate",i."drain"))outf="gm_7_normal.dat" 
+quit 
+ 
+ 
+quit 
