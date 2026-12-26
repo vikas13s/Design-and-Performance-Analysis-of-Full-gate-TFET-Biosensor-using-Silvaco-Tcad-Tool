@@ -1,0 +1,1 @@
+Source note: Technical parameters, code text and figure-page images were selected from the project's own report for repository documentation. The report PDF itself is not included. The PowerPoint presentation was included at the user's request.

@@ -1,0 +1,59 @@
+Design and Performance Analysis of Full-Gate TFET Biosensor using Silvaco TCAD Tool 
+Page 12 
+Department of Electronics and Communication, GAT 
+ 
+ 
+ 
+ 
+DeckBuild is the simulation environment in which the input deck defines the geometry, 
+materials, doping, electrodes and physical models. TonyPlot is used to display the simulated 
+structure, log files and band diagrams, while OriginPro is used to process the extracted data and 
+prepare the comparison graphs for different dielectric constants. 
+3.4 DEVICE STRUCTURE AND SIMULATION SETUP 
+The device is defined in a two-dimensional ATLAS deck on a 30 nm × 84 nm simulation 
+window. The silicon body is 10 nm wide. The lower part of the body (−2 nm to 20 nm along the 
+vertical axis) is GaSb and forms the source side, the 20 nm region above it (20–40 nm) is the silicon 
+channel covered by the gate, and the silicon between 40 nm and 80 nm forms the drain side. The 
+GaSb/Si junction at 20 nm is the tunnelling junction. Two gate electrodes, placed on either side of 
+the body and tied together, cover the full 20 nm channel length. Because currents in two-
+dimensional ATLAS simulations are normalised to a device width of 1 µm, they are reported in 
+A/µm. Table 3.1 summarises the parameters taken from the simulation deck. 
+Table 3.1: Device Parameters Used in the Simulation 
+ 
+Parameter 
+Value 
+Simulator / dimensionality 
+Silvaco ATLAS, 2-D 
+Simulation window (x × y) 
+30 nm × 84 nm 
+Silicon body width 
+10 nm 
+Source-side region 
+GaSb, 22 nm (y = −2 to 20 nm) 
+Channel region (gate length) 
+Silicon, 20 nm (y = 20 to 40 nm) 
+Drain-side region 
+Silicon, y = 40 to 80 nm 
+Semiconductor doping 
+n-type, 1 × 1015 cm-3 (all regions) 
+Gate dielectric 
+HfO2; SiO2 liner 0.62 nm 
+Sensing cavity 
+3.38 nm × 20 nm on each side (y = 10 to 30 nm) 
+Cavity permittivity (k) 
+1 (air), 3.57, 6.4, 8.1, 12 
+Gate work function 
+4.4 eV (two gates tied together) 
+Source work function 
+5.93 eV 
+Drain work function 
+3.9 eV 
+Drain bias 
+VDS = 0.5 V 
+Gate sweep 
+VGS = 0 to 1.2 V, step 0.1 V 
+ 
+ 
+The cavity region is modelled as a user-defined insulator whose permittivity is set by a 
+single parameter, so that one deck simulates every biomolecule by changing only that value. The 
+cavity straddles the GaSb/Si junction, which is where the tunnelling generation is strongest. The 
